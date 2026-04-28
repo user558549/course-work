@@ -1,0 +1,41 @@
+{
+	"users": [
+		{
+			"id": "001",
+			"login": "konstantin",
+			"password": "qwerty123",
+			"registed_at": "2026-04-28",
+			"role_id": "123"
+		}
+	],
+	"roles": [
+		{ "id": 0, "name": "Администратор" },
+		{ "id": 1, "name": "Модератор" },
+		{ "id": 2, "name": "Читатель" },
+		{ "id": 3, "name": "Гость" }
+	],
+	"posts": [
+		{
+			"id": "001",
+			"title": "Задача",
+			"image_url": "",
+			"content": "текст статьи",
+			"published_at": "2026-04-28"
+		},
+		{
+			"id": "002",
+			"title": "Задача",
+			"image_url": "",
+			"content": "текст статьи",
+			"published_at": "2026-04-28"
+		},
+		{
+			"id": "003",
+			"title": "Задача",
+			"image_url": "",
+			"content": "текст статьи",
+			"published_at": "2026-04-28"
+		}
+	],
+	"comments": []
+}
