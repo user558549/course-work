@@ -1,4 +1,20 @@
-import { createStore } from "redux";
-import { reducer } from "./reducer";
+import { createStore, combineReducers, applyMiddleware, compose } from "redux";
+import { thunk } from "redux-thunk";
+import {
+	appReducer,
+	userReducer,
+	usersReducer,
+	postReducer,
+	postsReducer,
+} from "./reducers";
 
-export const store = createStore(reducer)
+const reducer = combineReducers({
+	app: appReducer,
+	user: userReducer,
+	users: usersReducer,
+	post: postReducer,
+	posts: postsReducer,
+});
+
+const composeEnhangers = window.__REDUX_DEVTOOLS_EXTENSION_COMPOSE__ || compose;
+export const store = createStore(reducer, composeEnhangers(applyMiddleware(thunk)));
