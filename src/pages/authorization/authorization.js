@@ -1,15 +1,16 @@
-import { useEffect, useState } from "react";
-import { useDispatch, useSelector, useStore } from "react-redux";
+import { useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
 import { Link, Navigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import * as yup from "yup";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { server } from "../../bff";
-import { Button, H2, Input } from "../../components";
+import { AuthFormError, Button, H2, Input } from "../../components";
+import { useResetForm } from "../../hooks";
 import { setUser } from "../../actions";
 import { selectUserRole } from "../../selectors";
-import styled from "styled-components";
 import { ROLE } from "../../bff/constants";
+import styled from "styled-components";
 
 const authFormSchema = yup.object().shape({
 	login: yup
@@ -36,13 +37,6 @@ const StyledLink = styled(Link)`
 	font-size: 18px;
 `;
 
-const ErrorMesage = styled.div`
-	margin: 10px 0 0;
-	padding: 10px;
-	font-size: 18px;
-	background-color: #fcadad;
-`;
-
 const AuthorizationContainer = ({ className }) => {
 	const {
 		register,
@@ -60,22 +54,10 @@ const AuthorizationContainer = ({ className }) => {
 	const [serverError, setServerError] = useState(null);
 
 	const dispatch = useDispatch();
-	const store = useStore();
 
 	const roleId = useSelector(selectUserRole);
 
-	useEffect(() => {
-		let currentWasLogout = store.getState().app.wasLogout;
-		const unsubscribe = store.subscribe(() => {
-			let previousWasLogout = currentWasLogout;
-			currentWasLogout = store.getState().app.wasLogout;
-
-			if (currentWasLogout !== previousWasLogout) {
-				reset();
-			}
-		});
-		return unsubscribe;
-	}, [reset, store]);
+	useResetForm(reset);
 
 	const onSubmit = ({ login, password }) => {
 		server.authorize(login, password).then(({ error, res }) => {
@@ -83,7 +65,7 @@ const AuthorizationContainer = ({ className }) => {
 				setServerError(`Ошибка запроса: ${error}`);
 				return;
 			}
-			console.log(res);
+
 			dispatch(setUser(res));
 		});
 	};
@@ -111,7 +93,7 @@ const AuthorizationContainer = ({ className }) => {
 				<Button type="submit" disabled={!!formError}>
 					Авторизоваться
 				</Button>
-				{errorMessage && <ErrorMesage>{errorMessage}</ErrorMesage>}
+				{errorMessage && <AuthFormError>{errorMessage}</AuthFormError>}
 				<StyledLink to="/register">Регистрация</StyledLink>
 			</form>
 		</div>
