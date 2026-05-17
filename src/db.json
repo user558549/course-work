@@ -4,50 +4,8 @@
       "id": "001",
       "login": "konstantin",
       "password": "qwerty123",
-      "registed_at": "2026-04-28",
+      "registered_at": "2026-04-28",
       "role_id": 0
-    },
-    {
-      "login": "kostya",
-      "password": "12345678",
-      "registed_at": "2046-01-28 02:58",
-      "role_id": 2,
-      "id": "HRDhY9WVt3M"
-    },
-    {
-      "login": "kostya1",
-      "password": "123456789",
-      "registed_at": "2045-05-12 01:27",
-      "role_id": 2,
-      "id": "IPFKlh-muXo"
-    },
-    {
-      "login": "dasdasd",
-      "password": "12345678",
-      "registed_at": "2038-01-24 03:50",
-      "role_id": 2,
-      "id": "_5eVx837fek"
-    },
-    {
-      "login": "dasdasdasd",
-      "password": "3123123123",
-      "registed_at": "2035-05-12 10:46",
-      "role_id": 2,
-      "id": "HKluMvN4Ntc"
-    },
-    {
-      "login": "kaskdaskd",
-      "password": "12345678",
-      "registed_at": "2063-03-29 10:09",
-      "role_id": 2,
-      "id": "qOdBTruc1vQ"
-    },
-    {
-      "login": "dsss",
-      "password": "12345678",
-      "registed_at": "2050-09-18 06:24",
-      "role_id": 2,
-      "id": "dZM99YWW9eM"
     }
   ],
   "roles": [

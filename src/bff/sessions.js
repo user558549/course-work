@@ -10,4 +10,9 @@ export const sessions = {
 	remove(hash) {
 		delete this.list[hash];
 	},
+	access(hash, accsessRoles) {
+		const user = this.list[hash];
+
+		return !!user && accsessRoles.includes(user.roleId);
+	},
 };
