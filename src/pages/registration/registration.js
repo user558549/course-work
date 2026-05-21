@@ -63,8 +63,9 @@ const RegistrationContainer = ({ className }) => {
 				setServerError(`Ошибка запроса: ${error}`);
 				return;
 			}
-			console.log(res);
+
 			dispatch(setUser(res));
+			sessionStorage.setItem("userData", JSON.stringify(res));
 		});
 	};
 	const formError =

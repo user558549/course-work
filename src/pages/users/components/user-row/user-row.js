@@ -17,7 +17,7 @@ const UserRowContainer = ({
 	const [initialRoleId, setInitialRoleId] = useState(userRoleId);
 	const [selectedRoleId, setSelectedRoleId] = useState(userRoleId);
 	const requestServer = useServerRequest();
-	console.log(roles);
+
 	const onRoleChange = ({ target }) => {
 		setSelectedRoleId(Number(target.value));
 	};

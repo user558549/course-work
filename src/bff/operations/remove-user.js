@@ -5,7 +5,9 @@ import { sessions } from "../sessions";
 export const removeUser = async (userSession, userId) => {
 	const accsessRoles = [ROLE.ADMIN];
 
-	if (!sessions.access(userSession, accsessRoles)) {
+	const accses = await sessions.access(userSession, accsessRoles);
+
+	if (!accses) {
 		return {
 			error: "Доступ запрещен",
 			res: null,
