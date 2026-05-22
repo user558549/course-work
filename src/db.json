@@ -49,141 +49,7 @@
       "published_at": "2026-04-28"
     }
   ],
-  "comments": [
-    {
-      "author_id": "001",
-      "postId": "001",
-      "published_at": "2061-01-15 14:59",
-      "content": "asdasdasd",
-      "id": "wjkyC_C1ieM"
-    },
-    {
-      "author_id": "001",
-      "postId": "001",
-      "published_at": "2060-05-07 20:01",
-      "content": "asdasdasd",
-      "id": "WJQppVXP4X8"
-    },
-    {
-      "author_id": "001",
-      "postId": "001",
-      "published_at": "2062-04-05 09:52",
-      "content": "dasdasdasd",
-      "id": "5H2jjhbqtao"
-    },
-    {
-      "author_id": "001",
-      "postId": "001",
-      "published_at": "2049-02-14 23:40",
-      "content": "dasdasdasd",
-      "id": "kjT2F7EXrs0"
-    },
-    {
-      "author_id": "001",
-      "postId": "001",
-      "published_at": "2045-11-17 01:02",
-      "content": "",
-      "id": "pNbnvpPIygM"
-    },
-    {
-      "author_id": "001",
-      "postId": "001",
-      "published_at": "2054-03-14 02:09",
-      "content": "",
-      "id": "QPY8bhLTcWU"
-    },
-    {
-      "author_id": "001",
-      "postId": "001",
-      "published_at": "2039-09-25 15:51",
-      "content": "",
-      "id": "Xtg3B8SuL2U"
-    },
-    {
-      "author_id": "001",
-      "postId": "001",
-      "published_at": "2052-05-31 20:37",
-      "content": "",
-      "id": "LZo4WkmpuZs"
-    },
-    {
-      "author_id": "001",
-      "postId": "001",
-      "published_at": "2048-11-25 10:10",
-      "content": "",
-      "id": "D6XGZc1pUp0"
-    },
-    {
-      "author_id": "001",
-      "postId": "001",
-      "published_at": "2035-06-14 18:14",
-      "content": "",
-      "id": "hIQy6SkxJS8"
-    },
-    {
-      "author_id": "001",
-      "postId": "001",
-      "published_at": "2061-07-08 15:36",
-      "content": "",
-      "id": "Xtpml1nBAIo"
-    },
-    {
-      "author_id": "001",
-      "postId": "001",
-      "published_at": "2035-11-30 07:18",
-      "content": "",
-      "id": "7uroM6toqZM"
-    },
-    {
-      "author_id": "001",
-      "postId": "001",
-      "published_at": "2051-03-19 09:37",
-      "content": "",
-      "id": "McaOf-PTttM"
-    },
-    {
-      "author_id": "001",
-      "postId": "001",
-      "published_at": "2050-09-08 16:40",
-      "content": "dasdasdasdasd",
-      "id": "alfeYWqhGWA"
-    },
-    {
-      "author_id": "001",
-      "postId": "001",
-      "published_at": "2046-01-13 18:18",
-      "content": "dasdasdasdasd",
-      "id": "qR4J5detqVA"
-    },
-    {
-      "author_id": "001",
-      "postId": "001",
-      "published_at": "2034-04-30 07:25",
-      "content": "новый комментарий",
-      "id": "aeYnb7DcZaE"
-    },
-    {
-      "author_id": "001",
-      "postId": "001",
-      "published_at": "2060-04-13 05:16",
-      "content": "новый комментарий",
-      "id": "MRuLkFXssR8"
-    },
-    {
-      "author_id": "001",
-      "postId": "001",
-      "published_at": "2055-12-05 10:12",
-      "content": "новый комментарий",
-      "id": "hEeHvgh8pfQ"
-    },
-    {
-      "author_id": "001",
-      "postId": "001",
-      "published_at": "2040-11-20 00:29",
-      "content": "новый комментарий",
-      "id": "cce-HLkG-c4"
-    }
-  ],
+  "comments": [],
   "sessions": [
     {
       "hash": "0.56368570075523005691309208486927673220634460449219",
@@ -195,6 +61,17 @@
         "roleId": 0
       },
       "id": "FSBKYA52nLk"
+    },
+    {
+      "hash": "0.29683408719762238714423574492684565484523773193359",
+      "user": {
+        "id": "001",
+        "login": "konstantin",
+        "password": "qwerty123",
+        "registeredAt": "2026-04-28",
+        "roleId": 0
+      },
+      "id": "ZzHN8Zj-1iA"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
