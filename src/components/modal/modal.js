@@ -14,6 +14,8 @@ const ModalContainer = ({ className }) => {
 	const text = useSelector(selectModalText);
 	const onConfirm = useSelector(selectModalOnConfirm);
 	const onCancel = useSelector(selectModalOnCancel);
+	console.log(onCancel);
+	console.log(onConfirm);
 
 	if (!isOpen) {
 		return null;
