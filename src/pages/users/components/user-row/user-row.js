@@ -29,7 +29,6 @@ const UserRowContainer = ({
 	};
 
 	const isSaveButtonDisabled = selectedRoleId === initialRoleId;
-	console.log(selectedRoleId, userRoleId);
 
 	return (
 		<div className={className}>

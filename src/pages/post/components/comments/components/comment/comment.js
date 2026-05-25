@@ -27,6 +27,7 @@ const CommentContainer = ({ className, id, postId, author, publishedAt, content 
 				<div className="information-panel">
 					<div className="author">
 						<Icon
+							inActive={true}
 							id="fa-user-circle-o"
 							size="21px"
 							margin="0 0 0 10px"
@@ -36,6 +37,7 @@ const CommentContainer = ({ className, id, postId, author, publishedAt, content 
 					</div>
 					<div className="published-at">
 						<Icon
+							inActive={true}
 							id="fa-calendar-o"
 							size="21px"
 							margin="0 0 0 10px"

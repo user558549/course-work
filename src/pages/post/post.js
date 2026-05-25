@@ -1,9 +1,9 @@
-import { useEffect } from "react";
+import { useEffect, useLayoutEffect } from "react";
 import { useMatch, useParams } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { PostContent, Comments, PostForm } from "./components";
 import { useServerRequest } from "../../hooks";
-import { loadPostAsync } from "../../actions";
+import { RESET_POST_DATA, loadPostAsync } from "../../actions";
 import { selectPost } from "../../selectors";
 import styled from "styled-components";
 
@@ -11,16 +11,24 @@ const PostContainer = ({ className }) => {
 	const dispatch = useDispatch();
 	const params = useParams();
 	const isEgiting = useMatch("/post/:id/edit");
+	const isCreating = useMatch("/post");
 	const requestServer = useServerRequest();
 	const post = useSelector(selectPost);
 
+	useLayoutEffect(() => {
+		dispatch(RESET_POST_DATA);
+	}, [dispatch, isCreating]);
+
 	useEffect(() => {
+		if (isCreating) {
+			return;
+		}
 		dispatch(loadPostAsync(requestServer, params.id));
-	}, [requestServer, dispatch, params.id]);
+	}, [requestServer, dispatch, params.id, isCreating]);
 
 	return (
 		<div className={className}>
-			{isEgiting ? (
+			{isCreating || isEgiting ? (
 				<PostForm post={post} />
 			) : (
 				<>
@@ -33,6 +41,6 @@ const PostContainer = ({ className }) => {
 };
 
 export const Post = styled(PostContainer)`
-margin: 40px 0
-padding: 0 80px;
+	margin: 40px 0;
+	padding: 0 80px;
 `;

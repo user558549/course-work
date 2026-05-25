@@ -1,18 +1,54 @@
+import { useDispatch } from "react-redux";
+import { useNavigate } from "react-router-dom";
+import { openModal, removePostAsync, CLOSE_MODAL } from "../../../../actions";
 import { Icon } from "../../../../components";
 import styled from "styled-components";
+import { useServerRequest } from "../../../../hooks";
 
-export const SpecialPanelContainer = ({ className, publishedAt, editButton }) => {
+export const SpecialPanelContainer = ({ className, id, publishedAt, editButton }) => {
+	const dispatch = useDispatch();
+	const requestServer = useServerRequest();
+	const navigate = useNavigate();
+
+	const onPostRemove = (id) => {
+		dispatch(
+			openModal({
+				text: "Удалить статью?",
+				onConfirm: () => {
+					dispatch(removePostAsync(requestServer, id)).then(() => {
+						navigate("/");
+					});
+					dispatch(CLOSE_MODAL);
+				},
+				onCancel: () => dispatch(CLOSE_MODAL),
+			}),
+		);
+	};
 	return (
 		<>
 			<div className={className}>
 				<div className="published-at">
 					{" "}
-					<Icon id="fa-calendar-o" margin="0 7px 0 0" onClick={() => {}} />
+					{publishedAt && (
+						<Icon
+							inActive={true}
+							id="fa-calendar-o"
+							margin="0 7px 0 0"
+							onClick={() => {}}
+						/>
+					)}
+					{publishedAt}
 				</div>
-				{publishedAt}
 				<div className="buttons">
 					{editButton}
-					<Icon id="fa-trash-o" size="21px" onClick={() => {}} />
+					{publishedAt && (
+						<Icon
+							id="fa-trash-o"
+							size="21px"
+							margin="0 0 0 7px"
+							onClick={() => onPostRemove(id)}
+						/>
+					)}
 				</div>
 			</div>
 		</>
