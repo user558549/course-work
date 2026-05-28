@@ -6,6 +6,7 @@ import {
 	fetchUsers,
 	updateUserRole,
 	removeUser,
+	fetchPost,
 } from "./operations";
 
 export const server = {
@@ -16,4 +17,5 @@ export const server = {
 	fetchUsers,
 	updateUserRole,
 	removeUser,
+	fetchPost,
 };

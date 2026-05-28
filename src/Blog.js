@@ -7,6 +7,7 @@ import styled from "styled-components";
 import { useLayoutEffect } from "react";
 
 const AppColumn = styled.div`
+	position: relative;
 	display: flex;
 	flex-direction: column;
 	justify-content: space-between;
