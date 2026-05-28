@@ -7,7 +7,6 @@ const PostContentContainer = ({
 	className,
 	post: { id, title, imageUrl, content, publishedAt },
 }) => {
-	console.log(title);
 	const navigate = useNavigate();
 	return (
 		<div className={className}>
