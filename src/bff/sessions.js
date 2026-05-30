@@ -20,6 +20,6 @@ export const sessions = {
 	async access(hash, accsessRoles) {
 		const session = await getSession(hash);
 
-		return !!session.user && accsessRoles.includes(session.user.roleId);
+		return !!session?.user && accsessRoles.includes(session.user.roleId);
 	},
 };
