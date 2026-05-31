@@ -4,11 +4,16 @@ import { openModal, removePostAsync, CLOSE_MODAL } from "../../../../actions";
 import { Icon } from "../../../../components";
 import styled from "styled-components";
 import { useServerRequest } from "../../../../hooks";
+import { useSelector } from "react-redux";
+import { selectUserRole } from "../../../../selectors";
+import { checkAccess } from "../../../../utils";
+import { ROLE } from "../../../../bff/constants";
 
 export const SpecialPanelContainer = ({ className, id, publishedAt, editButton }) => {
 	const dispatch = useDispatch();
 	const requestServer = useServerRequest();
 	const navigate = useNavigate();
+	const userRole = useSelector(selectUserRole);
 
 	const onPostRemove = (id) => {
 		dispatch(
@@ -24,6 +29,9 @@ export const SpecialPanelContainer = ({ className, id, publishedAt, editButton }
 			}),
 		);
 	};
+
+	const isAdmin = checkAccess([ROLE.ADMIN], userRole);
+
 	return (
 		<>
 			<div className={className}>
@@ -39,17 +47,19 @@ export const SpecialPanelContainer = ({ className, id, publishedAt, editButton }
 					)}
 					{publishedAt}
 				</div>
-				<div className="buttons">
-					{editButton}
-					{publishedAt && (
-						<Icon
-							id="fa-trash-o"
-							size="21px"
-							margin="0 0 0 7px"
-							onClick={() => onPostRemove(id)}
-						/>
-					)}
-				</div>
+				{isAdmin && (
+					<div className="buttons">
+						{editButton}
+						{publishedAt && (
+							<Icon
+								id="fa-trash-o"
+								size="21px"
+								margin="0 0 0 7px"
+								onClick={() => onPostRemove(id)}
+							/>
+						)}
+					</div>
+				)}
 			</div>
 		</>
 	);
